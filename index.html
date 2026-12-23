@@ -10,16 +10,38 @@
 </head>
 <body class="palette-1">
 
-  <!-- Header: navegación principal (se completa en el paso 3) -->
+  <!-- Header: navegación principal -->
   <header class="site-header">
-    <p>[Nombre de las Fiestas]</p>
+    <div class="header-inner">
+      <a class="site-brand" href="#inicio">🍉 [Nombre de las Fiestas]</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#paleta">Paleta</a></li>
+          <li><a href="#programa">Programa</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Hero (se completa en el paso 3) -->
+    <!-- Hero -->
     <section id="inicio" class="hero">
-      <h1>[Nombre oficial de las Fiestas de la Sandía]</h1>
-      <p>[DD–DD de mes] · [Horario] · [Lugar]</p>
+      <p class="hero-kicker">[Horario]</p>
+      <h1 class="hero-title">[Nombre oficial de las Fiestas de la Sandía]</h1>
+      <p class="hero-meta">[DD–DD de mes] · [Lugar]</p>
+      <a class="btn btn-cta" href="#programa">Ver el programa</a>
     </section>
 
     <!-- Sección de paleta de colores (se completa en los pasos 2 y 4) -->

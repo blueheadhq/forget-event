@@ -41,6 +41,11 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Anclas con el header sticky por delante */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -63,17 +68,165 @@ main {
 .site-footer {
   background-color: var(--verde-corteza);
   color: var(--crema);
-  padding: 1rem;
-  text-align: center;
+  padding: 0.75rem 1rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+}
+
+.header-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-brand {
+  color: var(--crema);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.site-brand:hover,
+.site-brand:focus-visible {
+  text-decoration: underline;
+}
+
+/* Menú hamburguesa (visible solo en móvil) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0.5rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--crema);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Navegación */
+.site-nav ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--crema);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  border-bottom-color: var(--crema);
+}
+
+@media (max-width: 40rem) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Menú desplegable solo cuando está abierto */
+  .site-nav {
+    flex-basis: 100%;
+    display: none;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  }
+
+  /* Icono del botón en forma de X cuando el menú está abierto */
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
 }
 
 .hero {
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 4rem 1rem;
 }
 
-.hero h1 {
+.hero-kicker {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background-color: var(--verde-corteza);
+  color: var(--crema);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-title {
   color: var(--rojo-pulpa);
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.hero-meta {
+  font-size: 1.125rem;
+  margin: 0 0 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-cta {
+  background-color: var(--rojo-pulpa);
+  color: var(--crema);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-cta:hover,
+.btn-cta:focus-visible {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
 }
 
 section {

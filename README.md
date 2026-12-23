@@ -44,6 +44,7 @@ grep -n "\[" index.html
 
 | Placeholder | Dónde | Editar por |
 |---|---|---|
+| `[Nombre de las Fiestas]` | Header (logo/texto) | Nombre corto para la cabecera |
 | `[Nombre oficial de las Fiestas de la Sandía]` | Hero (`<title>` y `<h1>`) | Nombre oficial del evento |
 | `[DD–DD de mes]` | Hero | Fechas del evento |
 | `[Horario]` | Hero | Horario del evento |
