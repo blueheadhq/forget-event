@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="palette-1">
+<body class="palette-2">
 
   <!-- Header: navegación principal -->
   <header class="site-header">
@@ -49,17 +49,17 @@
       <h2>Paleta de colores</h2>
       <p>
         Tres propuestas basadas en sandía con acentos de verano. Pulsa una opción
-        para verla aplicada en vivo; la paleta definitiva se fija editando la clase
-        del <code>&lt;body&gt;</code> en <code>index.html</code> (o las variables en
-        <code>css/styles.css</code>).
+        para verla aplicada en vivo. La paleta definitiva ya está fijada en la
+        opción 2, «Atardecer en la playa»: el selector solo permite probar las
+        otras mientras decides.
       </p>
 
       <!-- Selector en vivo (el JS conmuta la clase del body) -->
       <div class="paleta-selector" role="group" aria-label="Elegir paleta de colores">
-        <button class="paleta-btn is-active" type="button" data-palette="1" aria-pressed="true">
+        <button class="paleta-btn" type="button" data-palette="1" aria-pressed="false">
           🍉 Sandía clásica
         </button>
-        <button class="paleta-btn" type="button" data-palette="2" aria-pressed="false">
+        <button class="paleta-btn is-active" type="button" data-palette="2" aria-pressed="true">
           🏖️ Atardecer en la playa
         </button>
         <button class="paleta-btn" type="button" data-palette="3" aria-pressed="false">
@@ -71,7 +71,7 @@
       <!-- Tarjetas de muestra: cada tarjeta muestra los colores fijos de su paleta -->
       <div class="paleta-grid">
         <article class="paleta-card">
-          <h3>1 · Sandía clásica <span class="paleta-tag">predeterminada</span></h3>
+          <h3>1 · Sandía clásica</h3>
           <p class="paleta-desc">Vibrante y festiva.</p>
           <ul class="swatches">
             <li class="swatch"><span class="swatch-color" style="background:#E63946" aria-hidden="true"></span><span class="swatch-name">Rojo pulpa</span><code>#E63946</code></li>
@@ -83,7 +83,7 @@
         </article>
 
         <article class="paleta-card">
-          <h3>2 · Atardecer en la playa</h3>
+          <h3>2 · Atardecer en la playa <span class="paleta-tag">elegida</span></h3>
           <p class="paleta-desc">Más veraniega, ambiente de playa.</p>
           <ul class="swatches">
             <li class="swatch"><span class="swatch-color" style="background:#FF6B6B" aria-hidden="true"></span><span class="swatch-name">Coral</span><code>#FF6B6B</code></li>
