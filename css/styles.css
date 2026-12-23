@@ -1,0 +1,507 @@
+/* ============================================
+   Fiestas de la Sandía — Estilos base
+   Paletas definidas como clases conmutables:
+   .palette-1  → Sandía clásica (predeterminada)
+   .palette-2  → Atardecer en la playa
+   .palette-3  → Sandía néon / feria nocturna
+   La paleta activa se aplica como clase en <body>
+   (para conmutarla en vivo se sustituye la clase).
+   ============================================ */
+
+/* Paleta 1 — Sandía clásica (valores de reserva y paleta activa)
+   Paleta ACTIVA del sitio: cambia la clase del <body> en index.html. */
+:root,
+.palette-1 {
+  --rojo-pulpa: #E63946;
+  --rosa: #FF8FA3;
+  --verde-corteza: #1F7A6F; /* verde de corteza oscurecido para el texto sobre crema */
+  --verde-brillo: #2A9D8F;  /* tono original, para rellenos sin texto largo */
+  --crema: #FFF3E4;
+  --carbono: #264653;
+  --sombra-fondo: #FFF3E4; /* fondo de sombra para textos sobre colores claros */
+}
+
+/* Paleta 2 — Atardecer en la playa */
+.palette-2 {
+  --rojo-pulpa: #FF6B6B;   /* coral */
+  --rosa: #FFD6A5;         /* melocotón */
+  --verde-corteza: #02805E;/* verde menta oscurecido para el texto sobre crema */
+  --verde-brillo: #06D6A0; /* verde menta original */
+  --crema: #FDF6EC;        /* arena */
+  --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
+  --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
+}
+
+/* Paleta 3 — Sandía néon / feria nocturna */
+.palette-3 {
+  --rojo-pulpa: #FF4D6D;   /* rosa chicle */
+  --rosa: #8AC926;         /* verde lima */
+  --verde-corteza: #7A5800;/* amarillo sol oscurecido para el texto sobre crema */
+  --verde-brillo: #FFCA3A; /* amarillo sol original */
+  --crema: #FFFDF7;        /* crema */
+  --carbono: #1573AB;      /* azul noche oscurecido para el texto sobre crema */
+  --sombra-fondo: #FFFDF7; /* fondo de sombra para textos sobre colores claros */
+}
+
+/* Transición suave al conmutar paleta */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Anclas con el header sticky por delante */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* Respetar la preferencia de «reducir movimiento» (el scroll suave
+   de js/main.js también se desactiva en ese caso). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--crema);
+  color: var(--carbono);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header,
+.site-footer {
+  /* Relleno siempre en el tono «de marca» oscuro de cada paleta para
+     garantizar contraste AA del texto crema (≥4.5:1) sobre el relleno. */
+  background-color: var(--verde-corteza);
+  color: var(--crema);
+  padding: 0.75rem 1rem;
+}
+
+/* Texto sobre rellenos de color vivo (botón CTA e insignias): sombra
+   del mismo tono del fondo para pasar AA sobre los colores claros. */
+.paleta-tag,
+.btn-cta {
+  text-shadow:
+    0.06em 0.06em 0 var(--sombra-fondo),
+    -0.06em 0.06em 0 var(--sombra-fondo),
+    0.06em -0.06em 0 var(--sombra-fondo),
+    -0.06em -0.06em 0 var(--sombra-fondo);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+}
+
+.header-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-brand {
+  color: var(--crema);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.site-nav a {
+  color: var(--crema);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-brand:hover,
+.site-brand:focus-visible {
+  text-decoration: underline;
+}
+
+/* Menú hamburguesa (visible solo en móvil) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0.5rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--crema);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Navegación */
+.site-nav ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  border-bottom-color: var(--crema);
+}
+
+@media (max-width: 40rem) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Menú desplegable solo cuando está abierto */
+  .site-nav {
+    flex-basis: 100%;
+    display: none;
+  }
+
+  /* El menú desplegable ocupa toda la anchura del header cuando está abierto */
+  .site-nav.is-open {
+    display: block;
+    width: 100%;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  }
+
+  /* Ancho completo también en la lista, si no queda comprimida */
+  .site-nav ul {
+    width: 100%;
+  }
+
+  /* Icono del botón en forma de X cuando el menú está abierto */
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+.hero {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.hero-kicker {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background-color: var(--verde-corteza); /* tono oscuro: texto crema pasa AA */
+  color: var(--crema);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-title {
+  color: var(--rojo-pulpa);
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.hero-meta {
+  font-size: 1.125rem;
+  margin: 0 0 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-cta {
+  background-color: var(--rojo-pulpa);
+  color: var(--crema);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-cta:hover,
+.btn-cta:focus-visible {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+section {
+  margin-block: 2rem;
+}
+
+/* ============================================
+   Sección «Paleta»: selector en vivo y tarjetas
+   ============================================ */
+
+.paleta-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.5rem 0.5rem;
+}
+
+.paleta-btn {
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--carbono);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--carbono);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.paleta-btn:hover,
+.paleta-btn:focus-visible {
+  background-color: var(--rojo-pulpa);
+  border-color: var(--rojo-pulpa);
+  color: var(--crema);
+}
+
+.paleta-btn.is-active {
+  background-color: var(--carbono);
+  color: var(--crema);
+}
+
+.paleta-aviso {
+  min-height: 1.5rem;
+  margin: 0 0 1.5rem;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.paleta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.paleta-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.paleta-card h3 {
+  margin: 0 0 0.25rem;
+  color: var(--rojo-pulpa);
+  font-size: 1.125rem;
+}
+
+.paleta-tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--verde-corteza);
+  color: var(--crema);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.paleta-desc {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.swatches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.swatch-color {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(0 0 0 / 0.15);
+}
+
+.swatch-name {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.swatch code {
+  font-size: 0.85rem;
+  color: var(--carbono);
+}
+
+/* ============================================
+   Sección «Programa»: grid de días y actividades
+   ============================================ */
+
+.programa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.dia-card {
+  background: white;
+  border-top: 6px solid var(--rojo-pulpa);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.dia-card h3 {
+  margin: 0;
+  color: var(--rojo-pulpa);
+  font-size: 1.25rem;
+}
+
+.dia-fecha {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.95rem;
+  color: var(--verde-corteza);
+  font-weight: 600;
+}
+
+.actividades {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.actividad {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.actividad-hora {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--crema);
+  border: 1px solid var(--verde-corteza);
+  color: var(--carbono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.actividad-texto h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.actividad-texto p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Footer: contacto y créditos
+   ============================================ */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem 1rem 1.25rem;
+}
+
+.footer-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-brand {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.footer-meta {
+  margin: 0.25rem 0 0;
+}
+
+.footer-contacto h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-contacto ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.footer-contacto a {
+  color: var(--crema);
+  font-weight: 600;
+}
+
+.footer-creditos {
+  max-width: 60rem;
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+  font-size: 0.85rem;
+  text-align: center;
+}

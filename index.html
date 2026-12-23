@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="[Descripción breve del evento]">
+  <title>[Nombre oficial de las Fiestas de la Sandía]</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="palette-1">
+
+  <!-- Header: navegación principal -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="#inicio">🍉 [Nombre de las Fiestas]</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#paleta">Paleta</a></li>
+          <li><a href="#programa">Programa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <p class="hero-kicker">[Horario]</p>
+      <h1 class="hero-title">[Nombre oficial de las Fiestas de la Sandía]</h1>
+      <p class="hero-meta">[DD–DD de mes] · [Lugar]</p>
+      <a class="btn btn-cta" href="#programa">Ver el programa</a>
+    </section>
+
+    <!-- Paleta de colores: 3 opciones con muestra por color y selector en vivo -->
+    <section id="paleta" class="paleta">
+      <h2>Paleta de colores</h2>
+      <p>
+        Tres propuestas basadas en sandía con acentos de verano. Pulsa una opción
+        para verla aplicada en vivo; la paleta definitiva se fija editando la clase
+        del <code>&lt;body&gt;</code> en <code>index.html</code> (o las variables en
+        <code>css/styles.css</code>).
+      </p>
+
+      <!-- Selector en vivo (el JS conmuta la clase del body) -->
+      <div class="paleta-selector" role="group" aria-label="Elegir paleta de colores">
+        <button class="paleta-btn is-active" type="button" data-palette="1" aria-pressed="true">
+          🍉 Sandía clásica
+        </button>
+        <button class="paleta-btn" type="button" data-palette="2" aria-pressed="false">
+          🏖️ Atardecer en la playa
+        </button>
+        <button class="paleta-btn" type="button" data-palette="3" aria-pressed="false">
+          🎪 Sandía néon
+        </button>
+      </div>
+      <p class="paleta-aviso" aria-live="polite" id="paleta-aviso"></p>
+
+      <!-- Tarjetas de muestra: cada tarjeta muestra los colores fijos de su paleta -->
+      <div class="paleta-grid">
+        <article class="paleta-card">
+          <h3>1 · Sandía clásica <span class="paleta-tag">predeterminada</span></h3>
+          <p class="paleta-desc">Vibrante y festiva.</p>
+          <ul class="swatches">
+            <li class="swatch"><span class="swatch-color" style="background:#E63946" aria-hidden="true"></span><span class="swatch-name">Rojo pulpa</span><code>#E63946</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#FF8FA3" aria-hidden="true"></span><span class="swatch-name">Rosa</span><code>#FF8FA3</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#2A9D8F" aria-hidden="true"></span><span class="swatch-name">Verde corteza</span><code>#2A9D8F</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#FFF3E4" aria-hidden="true"></span><span class="swatch-name">Crema</span><code>#FFF3E4</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#264653" aria-hidden="true"></span><span class="swatch-name">Carbón suave</span><code>#264653</code></li>
+          </ul>
+        </article>
+
+        <article class="paleta-card">
+          <h3>2 · Atardecer en la playa</h3>
+          <p class="paleta-desc">Más veraniega, ambiente de playa.</p>
+          <ul class="swatches">
+            <li class="swatch"><span class="swatch-color" style="background:#FF6B6B" aria-hidden="true"></span><span class="swatch-name">Coral</span><code>#FF6B6B</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#FFD6A5" aria-hidden="true"></span><span class="swatch-name">Melocotón</span><code>#FFD6A5</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#06D6A0" aria-hidden="true"></span><span class="swatch-name">Verde menta</span><code>#06D6A0</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#FDF6EC" aria-hidden="true"></span><span class="swatch-name">Arena</span><code>#FDF6EC</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#118AB2" aria-hidden="true"></span><span class="swatch-name">Azul mar</span><code>#118AB2</code></li>
+          </ul>
+        </article>
+
+        <article class="paleta-card">
+          <h3>3 · Sandía néon / feria nocturna</h3>
+          <p class="paleta-desc">Audaz, tipo cartel de feria.</p>
+          <ul class="swatches">
+            <li class="swatch"><span class="swatch-color" style="background:#FF4D6D" aria-hidden="true"></span><span class="swatch-name">Rosa chicle</span><code>#FF4D6D</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#8AC926" aria-hidden="true"></span><span class="swatch-name">Verde lima</span><code>#8AC926</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#FFCA3A" aria-hidden="true"></span><span class="swatch-name">Amarillo sol</span><code>#FFCA3A</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#FFFDF7" aria-hidden="true"></span><span class="swatch-name">Crema</span><code>#FFFDF7</code></li>
+            <li class="swatch"><span class="swatch-color" style="background:#1982C4" aria-hidden="true"></span><span class="swatch-name">Azul noche</span><code>#1982C4</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Programa y actividades: días placeholder con tarjetas de actividad -->
+    <section id="programa" class="programa">
+      <h2>Programa y actividades</h2>
+      <p>[Descripción breve del programa]</p>
+
+      <div class="programa-grid">
+        <article class="dia-card">
+          <h3>[Día 1]</h3>
+          <p class="dia-fecha">[Fecha del día 1]</p>
+          <ul class="actividades">
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="dia-card">
+          <h3>[Día 2]</h3>
+          <p class="dia-fecha">[Fecha del día 2]</p>
+          <ul class="actividades">
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="dia-card">
+          <h3>[Día 3]</h3>
+          <p class="dia-fecha">[Fecha del día 3]</p>
+          <ul class="actividades">
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+            <li class="actividad">
+              <span class="actividad-hora">[00:00]</span>
+              <div class="actividad-texto">
+                <h4>[Actividad]</h4>
+                <p>[Descripción breve de la actividad]</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: contacto placeholder y créditos -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand">🍉 [Nombre de las Fiestas]</p>
+        <p class="footer-meta">[DD–DD de mes] · [Horario] · [Lugar]</p>
+      </div>
+      <nav class="footer-contacto" aria-label="Contacto">
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="mailto:[correo-electronico@ejemplo.com]">[Correo electrónico]</a></li>
+          <li><a href="[enlace-a-redes-sociales]">[Redes sociales]</a></li>
+          <li><a href="tel:[telefono-de-contacto]">[Teléfono]</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-creditos">© [Año] [Nombre oficial de las Fiestas de la Sandía] · Sitio hecho con 🍉</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

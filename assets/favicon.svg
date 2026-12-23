@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Rebanada de sandía: corteza verde, pulpa roja y pepitas -->
+  <path d="M4 20 A56 56 0 0 0 60 20 Z" fill="#2A9D8F" transform="translate(0 6)"/>
+  <path d="M8 20 A48 48 0 0 0 56 20 Z" fill="#E63946" transform="translate(0 6)"/>
+  <circle cx="24" cy="34" r="2.5" fill="#264653"/>
+  <circle cx="36" cy="38" r="2.5" fill="#264653"/>
+  <circle cx="30" cy="46" r="2.5" fill="#264653"/>
+</svg>
