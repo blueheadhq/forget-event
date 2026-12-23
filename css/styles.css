@@ -1,16 +1,25 @@
 /* ============================================
    Fiestas de la Sandía — Estilos base
-   Paletas definidas como clases conmutables:
-   .palette-1  → Sandía clásica (predeterminada)
-   .palette-2  → Atardecer en la playa
-   .palette-3  → Sandía néon / feria nocturna
-   La paleta activa se aplica como clase en <body>
-   (para conmutarla en vivo se sustituye la clase).
+   Paleta única del sitio, definida en :root:
+   «Atardecer en la playa» (opción 2, la elegida).
+   Las otras dos propuestas (1 · Sandía clásica y
+   3 · Sandía néon) se conservan como clases .palette-1
+   y .palette-3 por si se quisieran recuperar; ya no hay
+   selector en la landing.
    ============================================ */
 
-/* Paleta 1 — Sandía clásica (valores de reserva y paleta activa)
-   Paleta ACTIVA del sitio: cambia la clase del <body> en index.html. */
-:root,
+/* Paleta activa — «Atardecer en la playa» */
+:root {
+  --rojo-pulpa: #FF6B6B;   /* coral */
+  --rosa: #FFD6A5;         /* melocotón */
+  --verde-corteza: #02805E;/* verde menta oscurecido para el texto sobre crema */
+  --verde-brillo: #06D6A0; /* verde menta original */
+  --crema: #FDF6EC;        /* arena */
+  --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
+  --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
+}
+
+/* Propuesta 1 — Sandía clásica (no activa; conservada) */
 .palette-1 {
   --rojo-pulpa: #E63946;
   --rosa: #FF8FA3;
@@ -21,18 +30,7 @@
   --sombra-fondo: #FFF3E4; /* fondo de sombra para textos sobre colores claros */
 }
 
-/* Paleta 2 — Atardecer en la playa */
-.palette-2 {
-  --rojo-pulpa: #FF6B6B;   /* coral */
-  --rosa: #FFD6A5;         /* melocotón */
-  --verde-corteza: #02805E;/* verde menta oscurecido para el texto sobre crema */
-  --verde-brillo: #06D6A0; /* verde menta original */
-  --crema: #FDF6EC;        /* arena */
-  --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
-  --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
-}
-
-/* Paleta 3 — Sandía néon / feria nocturna */
+/* Propuesta 3 — Sandía néon / feria nocturna (no activa; conservada) */
 .palette-3 {
   --rojo-pulpa: #FF4D6D;   /* rosa chicle */
   --rosa: #8AC926;         /* verde lima */
@@ -41,11 +39,6 @@
   --crema: #FFFDF7;        /* crema */
   --carbono: #1573AB;      /* azul noche oscurecido para el texto sobre crema */
   --sombra-fondo: #FFFDF7; /* fondo de sombra para textos sobre colores claros */
-}
-
-/* Transición suave al conmutar paleta */
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Anclas con el header sticky por delante */
@@ -58,9 +51,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  body {
-    transition: none;
   }
 }
 
@@ -91,9 +81,8 @@ main {
   padding: 0.75rem 1rem;
 }
 
-/* Texto sobre rellenos de color vivo (botón CTA e insignias): sombra
+/* Texto sobre rellenos de color vivo (botón CTA): sombra
    del mismo tono del fondo para pasar AA sobre los colores claros. */
-.paleta-tag,
 .btn-cta {
   text-shadow:
     0.06em 0.06em 0 var(--sombra-fondo),
@@ -269,116 +258,6 @@ main {
 
 section {
   margin-block: 2rem;
-}
-
-/* ============================================
-   Sección «Paleta»: selector en vivo y tarjetas
-   ============================================ */
-
-.paleta-selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block: 1.5rem 0.5rem;
-}
-
-.paleta-btn {
-  padding: 0.6rem 1.25rem;
-  border: 2px solid var(--carbono);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--carbono);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.paleta-btn:hover,
-.paleta-btn:focus-visible {
-  background-color: var(--rojo-pulpa);
-  border-color: var(--rojo-pulpa);
-  color: var(--crema);
-}
-
-.paleta-btn.is-active {
-  background-color: var(--carbono);
-  color: var(--crema);
-}
-
-.paleta-aviso {
-  min-height: 1.5rem;
-  margin: 0 0 1.5rem;
-  font-style: italic;
-  font-size: 0.95rem;
-}
-
-.paleta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.25rem;
-}
-
-.paleta-card {
-  background: white;
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
-}
-
-.paleta-card h3 {
-  margin: 0 0 0.25rem;
-  color: var(--rojo-pulpa);
-  font-size: 1.125rem;
-}
-
-.paleta-tag {
-  display: inline-block;
-  margin-left: 0.5rem;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  background-color: var(--verde-corteza);
-  color: var(--crema);
-  font-size: 0.75rem;
-  font-weight: 600;
-  vertical-align: middle;
-}
-
-.paleta-desc {
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-}
-
-.swatches {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.swatch {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.swatch-color {
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgb(0 0 0 / 0.15);
-}
-
-.swatch-name {
-  flex: 1;
-  font-size: 0.95rem;
-}
-
-.swatch code {
-  font-size: 0.85rem;
-  color: var(--carbono);
 }
 
 /* ============================================
