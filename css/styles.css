@@ -1,0 +1,54 @@
+/* ============================================
+   Fiestas de la Sandía — Estilos base
+   Paletas: se definirán en el paso 2 (variables en :root
+   y clases .palette-1 / .palette-2 / .palette-3).
+   Por ahora se usa temporalmente la paleta
+   "Sandía clásica" como valores de reserva.
+   ============================================ */
+
+:root {
+  --rojo-pulpa: #E63946;
+  --rosa: #FF8FA3;
+  --verde-corteza: #2A9D8F;
+  --crema: #FFF3E4;
+  --carbono: #264653;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--crema);
+  color: var(--carbono);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header,
+.site-footer {
+  background-color: var(--verde-corteza);
+  color: var(--crema);
+  padding: 1rem;
+  text-align: center;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.hero h1 {
+  color: var(--rojo-pulpa);
+}
+
+section {
+  margin-block: 2rem;
+}

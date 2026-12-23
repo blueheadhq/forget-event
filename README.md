@@ -1,1 +1,54 @@
-# forget-event
+# Fiestas de la Sandía — Sitio estático
+
+Landing estática (HTML/CSS/JS planos, sin build ni dependencias) para las Fiestas de la Sandía. Todo el contenido está en español.
+
+## Cómo verlo
+
+Abre `index.html` directamente en el navegador (doble clic) o sirve la carpeta:
+
+```sh
+python3 -m http.server 8000
+# luego visita http://localhost:8000
+```
+
+## Estructura
+
+```
+/
+├── index.html          # landing completa (secciones ancladas)
+├── css/
+│   └── styles.css      # variables de paleta + estilos
+├── js/
+│   └── main.js         # scroll suave, menú móvil, selector de paleta
+└── assets/
+    └── favicon.svg     # favicon (rebanada de sandía)
+```
+
+## Paletas propuestas
+
+Definidas en `css/styles.css` (variables CSS en `:root` y clases `.palette-1` / `.palette-2` / `.palette-3`), conmutables en vivo desde la sección «Paleta» de la landing:
+
+1. **Sandía clásica** *(predeterminada)* — rojo pulpa `#E63946`, rosa `#FF8FA3`, verde corteza `#2A9D8F`, crema `#FFF3E4`, carbón suave `#264653`.
+2. **Atardecer en la playa** — coral `#FF6B6B`, melocotón `#FFD6A5`, verde menta `#06D6A0`, arena `#FDF6EC`, azul mar `#118AB2`.
+3. **Sandía néon / feria nocturna** — rosa chicle `#FF4D6D`, verde lima `#8AC926`, amarillo sol `#FFCA3A`, crema `#FFFDF7`, azul noche `#1982C4`.
+
+Para fijar una paleta como definitiva, deja sus valores en `:root` de `css/styles.css`.
+
+## Placeholders a rellenar
+
+Los datos pendientes están marcados entre `[corchetes]` en `index.html`. Búscalos con:
+
+```sh
+grep -n "\[" index.html
+```
+
+| Placeholder | Dónde | Editar por |
+|---|---|---|
+| `[Nombre oficial de las Fiestas de la Sandía]` | Hero (`<title>` y `<h1>`) | Nombre oficial del evento |
+| `[DD–DD de mes]` | Hero | Fechas del evento |
+| `[Horario]` | Hero | Horario del evento |
+| `[Lugar]` | Hero | Lugar del evento |
+| `[Descripción breve del evento]` | `<meta name="description">` | Meta descripción |
+| `[Día 1]` · `[Día 2]` · `[Día 3]` | Sección programa | Días del programa |
+| `[Actividad]` | Tarjetas de programa | Actividades y horarios |
+| `[Contacto]` | Footer | Correo / redes / teléfono |
