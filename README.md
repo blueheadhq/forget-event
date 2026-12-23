@@ -32,7 +32,7 @@ Definidas en `css/styles.css` como clases `.palette-1` / `.palette-2` / `.palett
 2. **Atardecer en la playa** — coral `#FF6B6B`, melocotón `#FFD6A5`, verde menta `#06D6A0`, arena `#FDF6EC`, azul mar `#118AB2`.
 3. **Sandía néon / feria nocturna** — rosa chicle `#FF4D6D`, verde lima `#8AC926`, amarillo sol `#FFCA3A`, crema `#FFFDF7`, azul noche `#1982C4`.
 
-Para cambiar la paleta activa, edita la clase del `<body>` en `index.html` (p. ej. `class="palette-2"`). El selector de la sección «Paleta» (paso 4) conmutará esta clase en vivo.
+Para cambiar la paleta activa, edita la clase del `<body>` en `index.html` (p. ej. `class="palette-2"`). La sección «Paleta» de la landing incluye un selector en vivo (botones por paleta) que conmuta la clase del `<body>` para probarlas; al recargar vuelve a la paleta activa del HTML.
 
 ## Placeholders a rellenar
 
