@@ -26,13 +26,13 @@ python3 -m http.server 8000
 
 ## Paletas propuestas
 
-Definidas en `css/styles.css` (variables CSS en `:root` y clases `.palette-1` / `.palette-2` / `.palette-3`), conmutables en vivo desde la sección «Paleta» de la landing:
+Definidas en `css/styles.css` como clases `.palette-1` / `.palette-2` / `.palette-3` (variables CSS), aplicadas al `<body>` y conmutables en vivo desde la sección «Paleta» de la landing. La paleta activa ahora es la **paleta 1** (`<body class="palette-1">` en `index.html`).
 
 1. **Sandía clásica** *(predeterminada)* — rojo pulpa `#E63946`, rosa `#FF8FA3`, verde corteza `#2A9D8F`, crema `#FFF3E4`, carbón suave `#264653`.
 2. **Atardecer en la playa** — coral `#FF6B6B`, melocotón `#FFD6A5`, verde menta `#06D6A0`, arena `#FDF6EC`, azul mar `#118AB2`.
 3. **Sandía néon / feria nocturna** — rosa chicle `#FF4D6D`, verde lima `#8AC926`, amarillo sol `#FFCA3A`, crema `#FFFDF7`, azul noche `#1982C4`.
 
-Para fijar una paleta como definitiva, deja sus valores en `:root` de `css/styles.css`.
+Para cambiar la paleta activa, edita la clase del `<body>` en `index.html` (p. ej. `class="palette-2"`). El selector de la sección «Paleta» (paso 4) conmutará esta clase en vivo.
 
 ## Placeholders a rellenar
 

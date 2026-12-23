@@ -1,17 +1,44 @@
 /* ============================================
    Fiestas de la Sandía — Estilos base
-   Paletas: se definirán en el paso 2 (variables en :root
-   y clases .palette-1 / .palette-2 / .palette-3).
-   Por ahora se usa temporalmente la paleta
-   "Sandía clásica" como valores de reserva.
+   Paletas definidas como clases conmutables:
+   .palette-1  → Sandía clásica (predeterminada)
+   .palette-2  → Atardecer en la playa
+   .palette-3  → Sandía néon / feria nocturna
+   La paleta activa se aplica como clase en <body>
+   (para conmutarla en vivo se sustituye la clase).
    ============================================ */
 
-:root {
+/* Paleta 1 — Sandía clásica (valores de reserva y paleta activa) */
+:root,
+.palette-1 {
   --rojo-pulpa: #E63946;
   --rosa: #FF8FA3;
   --verde-corteza: #2A9D8F;
   --crema: #FFF3E4;
   --carbono: #264653;
+}
+
+/* Paleta 2 — Atardecer en la playa */
+.palette-2 {
+  --rojo-pulpa: #FF6B6B;   /* coral */
+  --rosa: #FFD6A5;         /* melocotón */
+  --verde-corteza: #06D6A0;/* verde menta */
+  --crema: #FDF6EC;        /* arena */
+  --carbono: #118AB2;      /* azul mar */
+}
+
+/* Paleta 3 — Sandía néon / feria nocturna */
+.palette-3 {
+  --rojo-pulpa: #FF4D6D;   /* rosa chicle */
+  --rosa: #8AC926;         /* verde lima */
+  --verde-corteza: #FFCA3A;/* amarillo sol */
+  --crema: #FFFDF7;        /* crema */
+  --carbono: #1982C4;      /* azul noche */
+}
+
+/* Transición suave al conmutar paleta */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 * {
