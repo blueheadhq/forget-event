@@ -1,15 +1,15 @@
 /* ============================================
    Fiestas de la Sandía — Estilos base
    Paletas definidas como clases conmutables:
-   .palette-1  → Sandía clásica (predeterminada)
-   .palette-2  → Atardecer en la playa
+   .palette-1  → Sandía clásica (valores de reserva)
+   .palette-2  → Atardecer en la playa (elegida)
    .palette-3  → Sandía néon / feria nocturna
    La paleta activa se aplica como clase en <body>
    (para conmutarla en vivo se sustituye la clase).
    ============================================ */
 
-/* Paleta 1 — Sandía clásica (valores de reserva y paleta activa)
-   Paleta ACTIVA del sitio: cambia la clase del <body> en index.html. */
+/* Paleta 1 — Sandía clásica (valores de reserva)
+   Ya no es la paleta activa; se conserva por si se quiere volver. */
 :root,
 .palette-1 {
   --rojo-pulpa: #E63946;
@@ -21,7 +21,8 @@
   --sombra-fondo: #FFF3E4; /* fondo de sombra para textos sobre colores claros */
 }
 
-/* Paleta 2 — Atardecer en la playa */
+/* Paleta 2 — Atardecer en la playa (valores de reserva y paleta activa)
+   Paleta ACTIVA del sitio: cambia la clase del <body> en index.html. */
 .palette-2 {
   --rojo-pulpa: #FF6B6B;   /* coral */
   --rosa: #FFD6A5;         /* melocotón */
@@ -30,6 +31,16 @@
   --crema: #FDF6EC;        /* arena */
   --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
   --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
+}
+
+:root {
+  --rojo-pulpa: #FF6B6B;
+  --rosa: #FFD6A5;
+  --verde-corteza: #02805E;
+  --verde-brillo: #06D6A0;
+  --crema: #FDF6EC;
+  --carbono: #0E7A9E;
+  --sombra-fondo: #FDF6EC;
 }
 
 /* Paleta 3 — Sandía néon / feria nocturna */
