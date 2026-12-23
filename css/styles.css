@@ -410,3 +410,60 @@ section {
   margin: 0.15rem 0 0;
   font-size: 0.9rem;
 }
+
+/* ============================================
+   Footer: contacto y créditos
+   ============================================ */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem 1rem 1.25rem;
+}
+
+.footer-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-brand {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.footer-meta {
+  margin: 0.25rem 0 0;
+}
+
+.footer-contacto h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-contacto ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.footer-contacto a {
+  color: var(--crema);
+  font-weight: 600;
+}
+
+.footer-creditos {
+  max-width: 60rem;
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+  font-size: 0.85rem;
+  text-align: center;
+}

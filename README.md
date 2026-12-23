@@ -55,4 +55,5 @@ grep -n "\[" index.html
 | `[00:00]` | Tarjetas de programa | Hora de cada actividad |
 | `[Actividad]` | Tarjetas de programa | Nombre de la actividad |
 | `[Descripción breve de la actividad]` | Tarjetas de programa | Detalle de cada actividad |
-| `[Contacto]` | Footer | Correo / redes / teléfono |
+| `[Correo electrónico]`, `[enlace a redes sociales]`, `[Teléfono]` | Footer | Datos de contacto |
+| `[Año]` | Footer | Año del evento |

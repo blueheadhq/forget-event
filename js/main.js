@@ -1,7 +1,19 @@
 // Fiestas de la Sandía — JS principal
-// Se completará en pasos posteriores:
-//  - scroll suave (paso 6)
+//  - scroll suave para los anclas
+//  - menú móvil
+//  - selector de paleta en vivo
 "use strict";
+
+// Scroll suave hacia los anclas internos, respetando la preferencia
+// «reducir movimiento» del sistema. El header sticky se compensa con
+// scroll-padding-top en CSS.
+(function () {
+  var reducido = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducido || !("scrollBehavior" in document.documentElement.style)) return;
+
+  document.documentElement.style.scrollBehavior = "smooth";
+})();
 
 // Menú móvil: el botón hamburguesa muestra/oculta la navegación.
 (function () {
