@@ -8,32 +8,39 @@
    (para conmutarla en vivo se sustituye la clase).
    ============================================ */
 
-/* Paleta 1 — Sandía clásica (valores de reserva y paleta activa) */
+/* Paleta 1 — Sandía clásica (valores de reserva y paleta activa)
+   Paleta ACTIVA del sitio: cambia la clase del <body> en index.html. */
 :root,
 .palette-1 {
   --rojo-pulpa: #E63946;
   --rosa: #FF8FA3;
-  --verde-corteza: #2A9D8F;
+  --verde-corteza: #1F7A6F; /* verde de corteza oscurecido para el texto sobre crema */
+  --verde-brillo: #2A9D8F;  /* tono original, para rellenos sin texto largo */
   --crema: #FFF3E4;
   --carbono: #264653;
+  --sombra-fondo: #FFF3E4; /* fondo de sombra para textos sobre colores claros */
 }
 
 /* Paleta 2 — Atardecer en la playa */
 .palette-2 {
   --rojo-pulpa: #FF6B6B;   /* coral */
   --rosa: #FFD6A5;         /* melocotón */
-  --verde-corteza: #06D6A0;/* verde menta */
+  --verde-corteza: #02805E;/* verde menta oscurecido para el texto sobre crema */
+  --verde-brillo: #06D6A0; /* verde menta original */
   --crema: #FDF6EC;        /* arena */
-  --carbono: #118AB2;      /* azul mar */
+  --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
+  --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
 }
 
 /* Paleta 3 — Sandía néon / feria nocturna */
 .palette-3 {
   --rojo-pulpa: #FF4D6D;   /* rosa chicle */
   --rosa: #8AC926;         /* verde lima */
-  --verde-corteza: #FFCA3A;/* amarillo sol */
+  --verde-corteza: #7A5800;/* amarillo sol oscurecido para el texto sobre crema */
+  --verde-brillo: #FFCA3A; /* amarillo sol original */
   --crema: #FFFDF7;        /* crema */
-  --carbono: #1982C4;      /* azul noche */
+  --carbono: #1573AB;      /* azul noche oscurecido para el texto sobre crema */
+  --sombra-fondo: #FFFDF7; /* fondo de sombra para textos sobre colores claros */
 }
 
 /* Transición suave al conmutar paleta */
@@ -44,6 +51,17 @@ body {
 /* Anclas con el header sticky por delante */
 html {
   scroll-padding-top: 4.5rem;
+}
+
+/* Respetar la preferencia de «reducir movimiento» (el scroll suave
+   de js/main.js también se desactiva en ese caso). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
 }
 
 * {
@@ -66,9 +84,22 @@ main {
 
 .site-header,
 .site-footer {
+  /* Relleno siempre en el tono «de marca» oscuro de cada paleta para
+     garantizar contraste AA del texto crema (≥4.5:1) sobre el relleno. */
   background-color: var(--verde-corteza);
   color: var(--crema);
   padding: 0.75rem 1rem;
+}
+
+/* Texto sobre rellenos de color vivo (botón CTA e insignias): sombra
+   del mismo tono del fondo para pasar AA sobre los colores claros. */
+.paleta-tag,
+.btn-cta {
+  text-shadow:
+    0.06em 0.06em 0 var(--sombra-fondo),
+    -0.06em 0.06em 0 var(--sombra-fondo),
+    0.06em -0.06em 0 var(--sombra-fondo),
+    -0.06em -0.06em 0 var(--sombra-fondo);
 }
 
 .site-header {
@@ -93,6 +124,14 @@ main {
   font-weight: 700;
   font-size: 1.125rem;
   text-decoration: none;
+}
+
+.site-nav a {
+  color: var(--crema);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
 }
 
 .site-brand:hover,
@@ -128,14 +167,6 @@ main {
   list-style: none;
 }
 
-.site-nav a {
-  color: var(--crema);
-  font-weight: 600;
-  text-decoration: none;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
-}
-
 .site-nav a:hover,
 .site-nav a:focus-visible {
   border-bottom-color: var(--crema);
@@ -152,8 +183,10 @@ main {
     display: none;
   }
 
+  /* El menú desplegable ocupa toda la anchura del header cuando está abierto */
   .site-nav.is-open {
     display: block;
+    width: 100%;
   }
 
   .site-nav ul {
@@ -165,6 +198,11 @@ main {
     display: block;
     padding: 0.6rem 0;
     border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  }
+
+  /* Ancho completo también en la lista, si no queda comprimida */
+  .site-nav ul {
+    width: 100%;
   }
 
   /* Icono del botón en forma de X cuando el menú está abierto */
@@ -191,7 +229,7 @@ main {
   margin: 0 0 1rem;
   padding: 0.35rem 1rem;
   border-radius: 999px;
-  background-color: var(--verde-corteza);
+  background-color: var(--verde-corteza); /* tono oscuro: texto crema pasa AA */
   color: var(--crema);
   font-weight: 600;
   letter-spacing: 0.02em;
