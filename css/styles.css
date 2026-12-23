@@ -342,3 +342,71 @@ section {
   font-size: 0.85rem;
   color: var(--carbono);
 }
+
+/* ============================================
+   Sección «Programa»: grid de días y actividades
+   ============================================ */
+
+.programa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.dia-card {
+  background: white;
+  border-top: 6px solid var(--rojo-pulpa);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.dia-card h3 {
+  margin: 0;
+  color: var(--rojo-pulpa);
+  font-size: 1.25rem;
+}
+
+.dia-fecha {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.95rem;
+  color: var(--verde-corteza);
+  font-weight: 600;
+}
+
+.actividades {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.actividad {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.actividad-hora {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--crema);
+  border: 1px solid var(--verde-corteza);
+  color: var(--carbono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.actividad-texto h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.actividad-texto p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+}

@@ -51,5 +51,8 @@ grep -n "\[" index.html
 | `[Lugar]` | Hero | Lugar del evento |
 | `[Descripción breve del evento]` | `<meta name="description">` | Meta descripción |
 | `[Día 1]` · `[Día 2]` · `[Día 3]` | Sección programa | Días del programa |
-| `[Actividad]` | Tarjetas de programa | Actividades y horarios |
+| `[Fecha del día 1..3]` | Sección programa | Fecha de cada día |
+| `[00:00]` | Tarjetas de programa | Hora de cada actividad |
+| `[Actividad]` | Tarjetas de programa | Nombre de la actividad |
+| `[Descripción breve de la actividad]` | Tarjetas de programa | Detalle de cada actividad |
 | `[Contacto]` | Footer | Correo / redes / teléfono |
