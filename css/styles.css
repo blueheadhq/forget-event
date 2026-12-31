@@ -303,8 +303,72 @@ main {
 }
 
 .hero {
+  position: relative;
+  overflow: hidden;
+  margin-inline: -1rem;      /* ocupa todo el ancho del viewport */
+  padding: 3.5rem 1rem 10rem; /* hueco inferior extra sobre la franja de paisaje */
   text-align: center;
-  padding: 4rem 1rem;
+  background-color: var(--crema);
+}
+
+/* Decora el hero (sol, nubes, banderines) en posiciones absolutas. */
+.hero-fondo {
+  position: absolute;
+  inset: 0;                  /* cubre todo el hero, por detrás del contenido */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-fondo img {
+  position: absolute;
+  height: auto;
+}
+
+.hero-band {
+  top: 0;
+  right: 0;
+  width: clamp(9rem, 22vw, 16rem);
+}
+
+.hero-sol {
+  top: 1.5rem;
+  left: 1.5rem;
+  width: clamp(4.5rem, 10vw, 7rem);
+}
+
+.hero-nube {
+  top: 16%;
+  left: 4%;
+  width: clamp(5rem, 12vw, 8.5rem);
+  opacity: 0.9;
+}
+
+.hero-nube-s {
+  top: 30%;
+  left: 78%;
+  width: clamp(4rem, 10vw, 7rem);
+  opacity: 0.8;
+}
+
+/* Contenido: texto a la izquierda, mascota a la derecha. */
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  max-width: 60rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-texto {
+  text-align: left;
+}
+
+.hero-mascota {
+  width: clamp(9rem, 18vw, 13rem);
+  height: auto;
 }
 
 .hero-kicker {
@@ -312,8 +376,8 @@ main {
   margin: 0 0 1rem;
   padding: 0.35rem 1rem;
   border-radius: 999px;
-  background-color: var(--verde-corteza); /* tono oscuro: texto crema pasa AA */
   color: var(--crema);
+  background-color: var(--verde-corteza); /* texto crema sobre verde oscuro: AA */
   font-family: var(--fuente-display);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -323,14 +387,60 @@ main {
   color: var(--rojo-pulpa);
   font-family: var(--fuente-display);
   font-weight: 800;
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  line-height: 1.15;
+  font-size: clamp(2.25rem, 6.5vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+  /* El rojo sandía sobre crema pasa 3:1 a este tamaño grande. */
+}
+
+.hero-lead {
   margin: 0 0 1rem;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: var(--verde-corteza);
 }
 
 .hero-meta {
   font-size: 1.125rem;
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
+  color: var(--carbono);
+}
+
+/* Franja de paisaje como borde inferior del hero.
+   preserveAspectRatio="xMidYMax slice": se recorta por los lados en
+   pantallas estrechas en lugar de reducirse. */
+.hero-paisaje {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(5.5rem, 14vw, 9rem);
+  object-fit: cover;
+  object-position: bottom center;
+  display: block;
+  z-index: 1;
+}
+
+@media (max-width: 40rem) {
+  /* Móvil: una sola columna, la mascota debajo del texto. */
+  .hero {
+    padding: 2.5rem 1rem 7rem; /* hueco inferior extra para la franja */
+  }
+
+  .hero-contenido {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .hero-texto {
+    text-align: center;
+  }
+
+  .hero-mascota {
+    width: clamp(8.5rem, 34vw, 11rem);
+  }
 }
 
 .btn {
@@ -343,14 +453,15 @@ main {
 }
 
 .btn-cta {
-  background-color: var(--rojo-pulpa);
+  /* El botón «Ver programa» del diseño es verde oscuro; el texto crema pasa AA (7.09:1). */
+  background-color: var(--verde-corteza);
   color: var(--crema);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .btn-cta:hover,
 .btn-cta:focus-visible {
-  filter: brightness(1.1);
+  filter: brightness(1.15);
   transform: translateY(-2px);
 }
 
