@@ -1,22 +1,31 @@
 /* ============================================
    Fiestas de la Sandía — Estilos base
-   Paleta única del sitio, definida en :root:
-   «Atardecer en la playa» (opción 2, la elegida).
-   Las otras dos propuestas (1 · Sandía clásica y
-   3 · Sandía néon) se conservan como clases .palette-1
+   Paleta única del sitio, definida en :root.
+   La paleta activa cambió: antes era «Atardecer en la playa»
+   (coral, melocotón, menta, arena y azul mar); ahora sigue
+   el diseño «Fiesta de la Sandía» (verde oscuro, rojo sandía,
+   crema, amarillo, rosa y verde claro). Se conservan los
+   nombres de variable ya usados para no romper reglas, y se
+   añaden los tokens que faltaban (--amarillo, --verde-claro,
+   --rojo-texto). Las otras dos propuestas (1 · Sandía clásica
+   y 3 · Sandía néon) se conservan como clases .palette-1
    y .palette-3 por si se quisieran recuperar; ya no hay
    selector en la landing.
    ============================================ */
 
-/* Paleta activa — «Atardecer en la playa» */
+/* Paleta activa — «Fiesta de la Sandía» (valores aproximados de la
+   captura; ver README «Paleta activa» con los contrastes AA medidos). */
 :root {
-  --rojo-pulpa: #FF6B6B;   /* coral */
-  --rosa: #FFD6A5;         /* melocotón */
-  --verde-corteza: #02805E;/* verde menta oscurecido para el texto sobre crema */
-  --verde-brillo: #06D6A0; /* verde menta original */
-  --crema: #FDF6EC;        /* arena */
-  --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
-  --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
+  --rojo-pulpa: #E63946;   /* rojo sandía (tótulos grandes / rojo del diseño) */
+  --rojo-texto: #C1121F;   /* rojo sandía más oscuro para texto pequeño sobre fondos claros */
+  --rosa: #FFB3C0;         /* rosa (tarjeta de guitarra) */
+  --amarillo: #FFD166;     /* amarillo (tarjeta de sandía) */
+  --verde-corteza: #1B5F34;/* verde oscuro (CTA, acentos de cabecera) */
+  --verde-claro: #BFDC9F;  /* verde claro (tarjeta de sol) */
+  --verde-brillo: #8DCF66; /* verde brillante de refuerzo (sin texto largo) */
+  --crema: #FFF5E0;        /* crema (fondo general) */
+  --carbono: #264653;      /* texto sobre crema y rellenos claros */
+  --sombra-fondo: #FFF5E0; /* fondo de sombra para textos sobre colores claros */
 }
 
 /* Propuesta 1 — Sandía clásica (no activa; conservada) */
