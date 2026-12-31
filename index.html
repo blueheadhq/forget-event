@@ -13,34 +13,76 @@
   <!-- Header: navegación principal -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-brand" href="#inicio">🍉 Fiestas de la Sandía</a>
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="menu-principal"
-        aria-label="Abrir menú de navegación"
-      >
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-      </button>
+      <a class="site-brand" href="#inicio">
+        <img
+          class="brand-logo"
+          src="assets/logo-compacto.svg"
+          alt="Fiestas de la Sandía"
+          width="40"
+          height="40"
+        >
+      </a>
       <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
         <ul>
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#programa">Programa</a></li>
+          <li><a href="#como-llegar">Cómo llegar</a></li>
         </ul>
       </nav>
+      <div class="header-controles">
+        <button class="btn-compartir" type="button">Compartir</button>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <p class="aviso-share" role="status" aria-live="polite"></p>
+
   <main>
-    <!-- Hero -->
+    <!-- Hero: rótulo, fecha y lugar, mascota y franja de paisaje inferior.
+         Sol, nubes y banderines son solo decorativos (alt=""). -->
     <section id="inicio" class="hero">
-      <p class="hero-kicker">10:00–23:00 · Entrada libre</p>
-      <h1 class="hero-title">Fiestas de la Sandía 2025: tres días de verano en el Valle de la Sandía</h1>
-      <p class="hero-meta">12–14 de julio · Plaza de la Sandía, Valle de la Sandía</p>
-      <a class="btn btn-cta" href="#programa">Ver el programa</a>
+      <div class="hero-fondo" aria-hidden="true">
+        <img class="hero-band" src="assets/banderines.svg" alt="" width="200" height="160">
+        <img class="hero-sol" src="assets/sol.svg" alt="" width="200" height="200">
+        <img class="hero-nube" src="assets/nube.svg" alt="" width="240" height="140">
+        <img class="hero-nube hero-nube-s" src="assets/nube.svg" alt="" width="240" height="140">
+      </div>
+
+      <div class="hero-contenido">
+        <div class="hero-texto">
+          <p class="hero-kicker">10:00–23:00 · Entrada libre</p>
+          <h1 class="hero-title">Fiestas de la Sandía 2025</h1>
+          <p class="hero-lead">Tres días de verano en el Valle de la Sandía</p>
+          <p class="hero-meta">12–14 de julio · Plaza de la Sandía, Valle de la Sandía</p>
+          <a class="btn btn-cta" href="#programa">Ver el programa</a>
+        </div>
+        <img
+          class="hero-mascota"
+          src="assets/mascota.svg"
+          alt="La mascota de la fiesta: una sandía sonriente con gorra"
+          width="220"
+          height="240"
+        >
+      </div>
+
+      <img
+        class="hero-paisaje"
+        src="assets/paisaje.svg"
+        alt=""
+        width="1200"
+        height="260"
+      >
     </section>
 
     <!-- Programa y actividades: 3 días con tarjetas de actividad -->
@@ -133,6 +175,16 @@
           </ul>
         </article>
       </div>
+    </section>
+
+    <!-- Cómo llegar -->
+    <section id="como-llegar" class="llegar">
+      <h2>¿Cómo llegar?</h2>
+      <p>
+        La fiesta se celebra en la <strong>Plaza de la Sandía, Valle de la
+        Sandía</strong>: un punto de encuentro en el centro del valle, con
+        paradas de autobús y zona de aparcamiento a poca distancia.
+      </p>
     </section>
   </main>
 

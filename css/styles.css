@@ -1,22 +1,65 @@
 /* ============================================
    Fiestas de la Sandía — Estilos base
-   Paleta única del sitio, definida en :root:
-   «Atardecer en la playa» (opción 2, la elegida).
-   Las otras dos propuestas (1 · Sandía clásica y
-   3 · Sandía néon) se conservan como clases .palette-1
+   Paleta única del sitio, definida en :root.
+   La paleta activa cambió: antes era «Atardecer en la playa»
+   (coral, melocotón, menta, arena y azul mar); ahora sigue
+   el diseño «Fiesta de la Sandía» (verde oscuro, rojo sandía,
+   crema, amarillo, rosa y verde claro). Se conservan los
+   nombres de variable ya usados para no romper reglas, y se
+   añaden los tokens que faltaban (--amarillo, --verde-claro,
+   --rojo-texto). Las otras dos propuestas (1 · Sandía clásica
+   y 3 · Sandía néon) se conservan como clases .palette-1
    y .palette-3 por si se quisieran recuperar; ya no hay
    selector en la landing.
    ============================================ */
 
-/* Paleta activa — «Atardecer en la playa» */
+/* ============================================
+   Tipografía
+   Los rótulos grandes y títulos del diseño usan una fuente display
+   redondeada. La elegida es «Baloo 2» (Google Fonts, código abierto),
+   autoalojada en assets/fonts/. Por si los .woff2 no estuvieran aún,
+   --fuente-display cae en una pila de sistema redondeada y de peso alto.
+   ============================================ */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/Baloo2-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/Baloo2-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/Baloo2-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Paleta activa — «Fiesta de la Sandía» (valores aproximados de la
+   captura; ver README «Paleta activa» con los contrastes AA medidos). */
 :root {
-  --rojo-pulpa: #FF6B6B;   /* coral */
-  --rosa: #FFD6A5;         /* melocotón */
-  --verde-corteza: #02805E;/* verde menta oscurecido para el texto sobre crema */
-  --verde-brillo: #06D6A0; /* verde menta original */
-  --crema: #FDF6EC;        /* arena */
-  --carbono: #0E7A9E;      /* azul mar oscurecido para el texto sobre arena */
-  --sombra-fondo: #FDF6EC; /* fondo de sombra para textos sobre colores claros */
+  --rojo-pulpa: #E63946;   /* rojo sandía (tótulos grandes / rojo del diseño) */
+  --rojo-texto: #C1121F;   /* rojo sandía más oscuro para texto pequeño sobre fondos claros */
+  --rosa: #FFB3C0;         /* rosa (tarjeta de guitarra) */
+  --amarillo: #FFD166;     /* amarillo (tarjeta de sandía) */
+  --verde-corteza: #1B5F34;/* verde oscuro (CTA, acentos de cabecera) */
+  --verde-claro: #BFDC9F;  /* verde claro (tarjeta de sol) */
+  --verde-brillo: #8DCF66; /* verde brillante de refuerzo (sin texto largo) */
+  --crema: #FFF5E0;        /* crema (fondo general) */
+  --carbono: #264653;      /* texto sobre crema y rellenos claros */
+  --sombra-fondo: #FFF5E0; /* fondo de sombra para textos sobre colores claros */
+  /* Fuente display para rótulos/títulos; fallback a pila de sistema. */
+  --fuente-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI",
+    system-ui, sans-serif;
 }
 
 /* Propuesta 1 — Sandía clásica (no activa; conservada) */
@@ -61,6 +104,8 @@ html {
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* El rótulo grande y los títulos del diseño usan --fuente-display;
+     el cuerpo se mantiene en una sans de sistema limpia. */
   background-color: var(--crema);
   color: var(--carbono);
   line-height: 1.6;
@@ -72,9 +117,8 @@ main {
   padding: 1rem;
 }
 
-.site-header,
 .site-footer {
-  /* Relleno siempre en el tono «de marca» oscuro de cada paleta para
+  /* El footer se mantiene en el tono «de marca» oscuro de cada paleta para
      garantizar contraste AA del texto crema (≥4.5:1) sobre el relleno. */
   background-color: var(--verde-corteza);
   color: var(--crema);
@@ -95,7 +139,13 @@ main {
   position: sticky;
   top: 0;
   z-index: 10;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+  /* Cabecera clara del diseño: fondo crema, enlaces en verde oscuro y
+     subrayado rojo en la sección activa. */
+  background-color: var(--crema);
+  color: var(--carbono);
+  border-bottom: 3px solid var(--rojo-pulpa);
+  padding: 0.75rem 1rem;
 }
 
 .header-inner {
@@ -105,27 +155,33 @@ main {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .site-brand {
-  color: var(--crema);
-  font-weight: 700;
-  font-size: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   text-decoration: none;
+  line-height: 0;
 }
 
-.site-nav a {
-  color: var(--crema);
-  font-weight: 600;
-  text-decoration: none;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
+.brand-logo {
+  display: block;
+  width: 2.5rem;
+  height: auto;
 }
 
-.site-brand:hover,
-.site-brand:focus-visible {
-  text-decoration: underline;
+.site-brand:hover .brand-logo,
+.site-brand:focus-visible .brand-logo {
+  transform: scale(1.05);
+  transition: transform 0.15s ease;
+}
+
+.header-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* Menú hamburguesa (visible solo en móvil) */
@@ -143,7 +199,7 @@ main {
   width: 24px;
   height: 3px;
   border-radius: 2px;
-  background-color: var(--crema);
+  background-color: var(--verde-corteza);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -156,9 +212,47 @@ main {
   list-style: none;
 }
 
-.site-nav a:hover,
-.site-nav a:focus-visible {
-  border-bottom-color: var(--crema);
+.site-nav a {
+  color: var(--verde-corteza);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+/* Subrayado rojo en el enlace de la sección activa (Inicio por defecto). */
+.site-nav a[aria-current="page"],
+.site-header:not(.header-activo) .site-nav li:first-child a {
+  border-bottom-color: var(--rojo-pulpa);
+}
+
+/* Botón «Compartir» con borde, en la línea del diseño. */
+.btn-compartir {
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--verde-corteza);
+  background: none;
+  border: 2px solid var(--verde-corteza);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-compartir:hover,
+.btn-compartir:focus-visible {
+  background-color: var(--verde-corteza);
+  color: var(--crema);
+}
+
+.aviso-share {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @media (max-width: 40rem) {
@@ -186,7 +280,7 @@ main {
   .site-nav a {
     display: block;
     padding: 0.6rem 0;
-    border-bottom: 1px solid rgb(255 255 255 / 0.3);
+    border-bottom: 1px solid var(--verde-corteza);
   }
 
   /* Ancho completo también en la lista, si no queda comprimida */
@@ -209,8 +303,72 @@ main {
 }
 
 .hero {
+  position: relative;
+  overflow: hidden;
+  margin-inline: -1rem;      /* ocupa todo el ancho del viewport */
+  padding: 3.5rem 1rem 10rem; /* hueco inferior extra sobre la franja de paisaje */
   text-align: center;
-  padding: 4rem 1rem;
+  background-color: var(--crema);
+}
+
+/* Decora el hero (sol, nubes, banderines) en posiciones absolutas. */
+.hero-fondo {
+  position: absolute;
+  inset: 0;                  /* cubre todo el hero, por detrás del contenido */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-fondo img {
+  position: absolute;
+  height: auto;
+}
+
+.hero-band {
+  top: 0;
+  right: 0;
+  width: clamp(9rem, 22vw, 16rem);
+}
+
+.hero-sol {
+  top: 1.5rem;
+  left: 1.5rem;
+  width: clamp(4.5rem, 10vw, 7rem);
+}
+
+.hero-nube {
+  top: 16%;
+  left: 4%;
+  width: clamp(5rem, 12vw, 8.5rem);
+  opacity: 0.9;
+}
+
+.hero-nube-s {
+  top: 30%;
+  left: 78%;
+  width: clamp(4rem, 10vw, 7rem);
+  opacity: 0.8;
+}
+
+/* Contenido: texto a la izquierda, mascota a la derecha. */
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  max-width: 60rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-texto {
+  text-align: left;
+}
+
+.hero-mascota {
+  width: clamp(9rem, 18vw, 13rem);
+  height: auto;
 }
 
 .hero-kicker {
@@ -218,41 +376,92 @@ main {
   margin: 0 0 1rem;
   padding: 0.35rem 1rem;
   border-radius: 999px;
-  background-color: var(--verde-corteza); /* tono oscuro: texto crema pasa AA */
   color: var(--crema);
+  background-color: var(--verde-corteza); /* texto crema sobre verde oscuro: AA */
+  font-family: var(--fuente-display);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .hero-title {
   color: var(--rojo-pulpa);
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  line-height: 1.15;
+  font-family: var(--fuente-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6.5vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 0.5rem;
+  /* El rojo sandía sobre crema pasa 3:1 a este tamaño grande. */
+}
+
+.hero-lead {
   margin: 0 0 1rem;
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: var(--verde-corteza);
 }
 
 .hero-meta {
   font-size: 1.125rem;
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
+  color: var(--carbono);
+}
+
+/* Franja de paisaje como borde inferior del hero.
+   preserveAspectRatio="xMidYMax slice": se recorta por los lados en
+   pantallas estrechas en lugar de reducirse. */
+.hero-paisaje {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(5.5rem, 14vw, 9rem);
+  object-fit: cover;
+  object-position: bottom center;
+  display: block;
+  z-index: 1;
+}
+
+@media (max-width: 40rem) {
+  /* Móvil: una sola columna, la mascota debajo del texto. */
+  .hero {
+    padding: 2.5rem 1rem 7rem; /* hueco inferior extra para la franja */
+  }
+
+  .hero-contenido {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .hero-texto {
+    text-align: center;
+  }
+
+  .hero-mascota {
+    width: clamp(8.5rem, 34vw, 11rem);
+  }
 }
 
 .btn {
   display: inline-block;
   padding: 0.75rem 1.75rem;
   border-radius: 999px;
+  font-family: var(--fuente-display);
   font-weight: 700;
   text-decoration: none;
 }
 
 .btn-cta {
-  background-color: var(--rojo-pulpa);
+  /* El botón «Ver programa» del diseño es verde oscuro; el texto crema pasa AA (7.09:1). */
+  background-color: var(--verde-corteza);
   color: var(--crema);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .btn-cta:hover,
 .btn-cta:focus-visible {
-  filter: brightness(1.1);
+  filter: brightness(1.15);
   transform: translateY(-2px);
 }
 
@@ -264,11 +473,39 @@ section {
    Sección «Programa»: grid de días y actividades
    ============================================ */
 
+/* ============================================
+   Sección «Cómo llegar»
+   ============================================ */
+
+.llegar {
+  background-color: var(--verde-claro);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.llegar h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--fuente-display);
+  font-weight: 800;
+  color: var(--verde-corteza);
+}
+
+.llegar p {
+  margin: 0;
+  font-size: 1rem;
+}
+
 .programa-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
+}
+
+/* Los encabezados de sección usan la fuente display del diseño. */
+.programa h2 {
+  font-family: var(--fuente-display);
+  font-weight: 800;
 }
 
 .dia-card {
@@ -282,6 +519,8 @@ section {
 .dia-card h3 {
   margin: 0;
   color: var(--rojo-pulpa);
+  font-family: var(--fuente-display);
+  font-weight: 700;
   font-size: 1.25rem;
 }
 

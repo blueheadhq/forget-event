@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="">
+  <!-- Icono de sandía (rebanada) -->
+  <path d="M12 52 A96 96 0 0 0 108 52 Z" fill="#1B5F34"/>
+  <path d="M18 52 A84 84 0 0 0 102 52 Z" fill="#E63946"/>
+  <path d="M22 52 A76 76 0 0 0 60 52 A76 76 0 0 1 98 52 Z" fill="#F46A6A"/>
+  <circle cx="44" cy="72" r="4" fill="#264653"/>
+  <circle cx="60" cy="82" r="4" fill="#264653"/>
+  <circle cx="76" cy="72" r="4" fill="#264653"/>
+</svg>

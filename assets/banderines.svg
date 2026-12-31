@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="">
+  <!-- Tres banderines triangulares -->
+  <line x1="20" y1="20" x2="180" y2="20" stroke="#264653" stroke-width="3"/>
+  <path d="M30 28 L62 28 L46 96 Z" fill="#E63946"/>
+  <path d="M70 28 L102 28 L86 96 Z" fill="#FFD166"/>
+  <path d="M110 28 L142 28 L126 96 Z" fill="#1B5F34"/>
+  <path d="M150 28 L182 28 L166 96 Z" fill="#4FA3B8"/>
+</svg>
