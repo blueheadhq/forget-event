@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Franja de paisaje de verano">
+  <!-- Franja de paisaje: cielo claro, sol, montañas y campo -->
+  <rect width="1200" height="260" fill="#BFDC9F"/>
+
+  <!-- Colinas / montañas -->
+  <path d="M0 130 Q200 60 400 130 T800 130 T1200 130 L1200 260 L0 260 Z" fill="#8DCF66"/>
+  <path d="M0 190 Q240 120 480 190 T960 190 T1200 150 L1200 260 L0 260 Z" fill="#68B44E"/>
+
+  <!-- Playa / arena a la orilla -->
+  <path d="M0 220 Q600 190 1200 218 L1200 260 L0 260 Z" fill="#FFE3A1"/>
+
+  <!-- Mar / agua -->
+  <rect x="0" y="222" width="1200" height="38" fill="#4FA3B8"/>
+
+  <!-- Sol -->
+  <circle cx="1040" cy="70" r="42" fill="#FFD166"/>
+  <circle cx="1040" cy="70" r="30" fill="#FFE9A1"/>
+</svg>

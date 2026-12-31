@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="">
+  <!-- Sol decorativo con rayos -->
+  <g fill="#FFD166" stroke="#FFC33B" stroke-width="4" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="52" fill="#FFE9A1" stroke="none"/>
+    <path d="M100 10 L112 40 L88 40 Z"/>
+    <path d="M100 190 L112 160 L88 160 Z"/>
+    <path d="M10 100 L40 88 L40 112 Z"/>
+    <path d="M190 100 L160 88 L160 112 Z"/>
+    <path d="M36 36 L56 56 L44 70 Z"/>
+    <path d="M164 36 L144 56 L156 70 Z"/>
+    <path d="M36 164 L56 144 L44 130 Z"/>
+    <path d="M164 164 L144 144 L156 130 Z"/>
+  </g>
+</svg>

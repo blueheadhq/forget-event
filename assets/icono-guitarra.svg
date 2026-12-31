@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="">
+  <!-- Icono de guitarra -->
+  <g fill="none" stroke="#264653" stroke-width="7" stroke-linecap="round">
+    <line x1="60" y1="60" x2="52" y2="90"/>
+    <rect x="46" y="88" width="12" height="10" rx="3" fill="#264653" stroke="none"/>
+    <!-- Cuerpo (círculo de la boca) -->
+    <circle cx="52" cy="92" r="4" fill="#FFF5E0" stroke="none"/>
+  </g>
+  <!-- Mástil con trastes -->
+  <rect x="51" y="34" width="6" height="52" rx="3" fill="#C98A4B"/>
+  <line x1="48" y1="34" x2="60" y2="34" stroke="#C98A4B" stroke-width="6"/>
+  <!-- Clavijas -->
+  <circle cx="42" cy="36" r="4" fill="#264653"/>
+  <circle cx="78" cy="36" r="4" fill="#264653"/>
+  <!-- Caja de resonancia -->
+  <path d="M30 56 Q30 26 60 26 Q90 26 90 56 Q90 92 60 92 Q30 92 30 56 Z" stroke="#C98A4B" fill="#E8B57E"/>
+</svg>

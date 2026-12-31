@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-label="">
+  <!-- Nube decorativa -->
+  <g fill="#FFF5E0" stroke="#F2E3C4" stroke-width="3">
+    <ellipse cx="80" cy="95" rx="55" ry="34"/>
+    <ellipse cx="140" cy="80" rx="48" ry="30"/>
+    <ellipse cx="180" cy="100" rx="42" ry="28"/>
+    <ellipse cx="112" cy="60" rx="40" ry="28"/>
+  </g>
+</svg>
