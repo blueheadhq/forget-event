@@ -13,6 +13,37 @@
    selector en la landing.
    ============================================ */
 
+/* ============================================
+   Tipografía
+   Los rótulos grandes y títulos del diseño usan una fuente display
+   redondeada. La elegida es «Baloo 2» (Google Fonts, código abierto),
+   autoalojada en assets/fonts/. Por si los .woff2 no estuvieran aún,
+   --fuente-display cae en una pila de sistema redondeada y de peso alto.
+   ============================================ */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/Baloo2-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/Baloo2-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/Baloo2-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Paleta activa — «Fiesta de la Sandía» (valores aproximados de la
    captura; ver README «Paleta activa» con los contrastes AA medidos). */
 :root {
@@ -26,6 +57,9 @@
   --crema: #FFF5E0;        /* crema (fondo general) */
   --carbono: #264653;      /* texto sobre crema y rellenos claros */
   --sombra-fondo: #FFF5E0; /* fondo de sombra para textos sobre colores claros */
+  /* Fuente display para rótulos/títulos; fallback a pila de sistema. */
+  --fuente-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI",
+    system-ui, sans-serif;
 }
 
 /* Propuesta 1 — Sandía clásica (no activa; conservada) */
@@ -70,6 +104,8 @@ html {
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* El rótulo grande y los títulos del diseño usan --fuente-display;
+     el cuerpo se mantiene en una sans de sistema limpia. */
   background-color: var(--crema);
   color: var(--carbono);
   line-height: 1.6;
@@ -229,12 +265,15 @@ main {
   border-radius: 999px;
   background-color: var(--verde-corteza); /* tono oscuro: texto crema pasa AA */
   color: var(--crema);
+  font-family: var(--fuente-display);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .hero-title {
   color: var(--rojo-pulpa);
+  font-family: var(--fuente-display);
+  font-weight: 800;
   font-size: clamp(2rem, 6vw, 3.25rem);
   line-height: 1.15;
   margin: 0 0 1rem;
@@ -249,6 +288,7 @@ main {
   display: inline-block;
   padding: 0.75rem 1.75rem;
   border-radius: 999px;
+  font-family: var(--fuente-display);
   font-weight: 700;
   text-decoration: none;
 }
@@ -280,6 +320,12 @@ section {
   margin-top: 1.5rem;
 }
 
+/* Los encabezados de sección usan la fuente display del diseño. */
+.programa h2 {
+  font-family: var(--fuente-display);
+  font-weight: 800;
+}
+
 .dia-card {
   background: white;
   border-top: 6px solid var(--rojo-pulpa);
@@ -291,6 +337,8 @@ section {
 .dia-card h3 {
   margin: 0;
   color: var(--rojo-pulpa);
+  font-family: var(--fuente-display);
+  font-weight: 700;
   font-size: 1.25rem;
 }
 
